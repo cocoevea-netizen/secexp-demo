@@ -873,6 +873,132 @@ header.top .cx-chip{font-size:13px;color:var(--accent);background:var(--accent-s
 .as2-pane[hidden]{display:none!important}
 .as2-pane{animation:as2in .3s ease-out}
 </style>
+<style id="cx-public-flow-css">
+.xflow{margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.xflow .xf-grid{display:grid;grid-template-columns:200px minmax(0,1fr)}
+.xflow .xf-nav{padding:12px 8px;border-right:1px solid var(--line-soft);background:#FAFCFE}
+.xflow .xf-g{font-size:12px;color:var(--faint);margin:16px 12px 4px}
+.xflow .xf-g:first-child{margin-top:0}
+.xflow .xf-b{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:32px;padding:4px 12px;margin-bottom:2px;border:0;border-radius:8px;background:none;font:inherit;font-size:13.5px;font-weight:500;color:var(--muted);text-align:left;cursor:pointer;transition:background-color .15s,color .15s}
+.xflow .xf-b small{font-size:11px;font-weight:400;color:var(--faint)}
+.xflow .xf-b:hover{background:var(--surface-2);color:var(--ink)}
+.xflow .xf-b[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 #7A9CD6}
+.xflow .xf-b:focus-visible,.xflow .xn:focus-visible{outline:2px solid #2f6bff;outline-offset:2px}
+.xflow .xf-stage{padding:12px 16px 16px;min-width:0;overflow:hidden}
+.xflow .xf-hd{position:relative;z-index:1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.xflow .xf-hd h4{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.xflow .xf-lg{margin-left:auto;display:flex;gap:12px;font-size:11.5px;color:var(--muted)}
+.xflow .xf-lg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.xflow .xf-lg .ln{width:16px;height:3px;border-radius:2px;vertical-align:2px}
+.xflow .xf-hd p{flex-basis:100%;margin:2px 0 6px;font-size:12.5px;color:var(--muted)}
+.xflow .xf-3d{perspective:1500px;perspective-origin:50% 0;margin:-4% 0 0}
+.xflow .xf-svg{display:block;width:100%;height:auto;transform:rotateX(26deg);transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){.xflow .xf-svg{transform:none}}
+.xflow .xr{stroke:#fff;stroke-width:2;stroke-dasharray:16 14}
+.xflow .xl{font-family:var(--mono);font-size:15px;font-weight:600;fill:#8AA1B6}
+.xflow .xp{font-family:var(--mono);font-size:15px;font-weight:600;fill:#8AA1B6;letter-spacing:.1em}
+.xflow .xe-glow{fill:none;stroke:#7A9CD6;stroke-opacity:.1;stroke-width:10;stroke-linejoin:round;stroke-linecap:round}
+.xflow .xe-main{fill:none;stroke:#7A9CD6;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:10 14;animation:xf-dash 1.6s linear infinite}
+.xflow .xe-sec{fill:none;stroke:#E0A29D;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:6 10;animation:xf-dash 2.2s linear infinite}
+.xflow .xe-sub{fill:none;stroke:#A9BACB;stroke-width:2;stroke-linejoin:round}
+.xflow .xe-sub.dash{stroke-dasharray:6 6}
+.xflow .xe-l rect{fill:#fff;stroke:#E1EAF3}
+.xflow .xe-l text{font-size:15px;font-weight:600;fill:#4F6E9F}
+.xflow .xe-l.security text{fill:#B0524B}.xflow .xe-l.dashed text,.xflow .xe-l.default text{fill:#7B93A9}
+.xflow .xn{cursor:pointer}
+.xflow .xn .xn-side{fill:#D3DDE8;stroke:none}
+.xflow .xn .xn-top{fill:#fff;stroke:#D5E2EE;stroke-width:1.5;transition:stroke .15s,fill .15s}
+.xflow .xn.tool .xn-top{stroke:#8E6FD8;stroke-width:2.5}
+.xflow .xn.tool .xn-side{fill:#DCD3F1}
+.xflow .xf-tool{color:#6B4FB8;font-size:12.5px}
+.xflow .xf-lg .bx{width:12px;height:9px;border-radius:3px;border:2px solid #8E6FD8;background:#fff;vertical-align:-1px}
+.xflow .xn:hover .xn-top{stroke:#7A9CD6}
+.xflow .xn.ml .xn-top{animation:xf-hit var(--d) linear infinite;animation-delay:var(--t)}
+.xflow .xn.on .xn-top{stroke:#7A9CD6;fill:#F2F6FC;animation:none}
+.xflow .xn-t{font-size:16px;font-weight:600;fill:#0C2645}
+.xflow .xn-g{font-size:13px;font-weight:600;fill:#7B93A9}
+.xflow .xf-info{display:grid;grid-template-columns:1.25fr .95fr 1.3fr;border-top:1px solid var(--line-soft)}
+.xflow .xf-info>div{padding:12px 16px;min-width:0}
+.xflow .xf-info>div+div{border-left:1px solid var(--line-soft)}
+.xflow .xf-k{font-size:12px;color:var(--faint);margin-bottom:8px}
+.xflow .xf-role{font-size:13.5px;line-height:1.6;color:var(--ink)}
+.xflow .xf-sum{font-size:15px;font-weight:700;line-height:1.5;color:var(--accent);margin-bottom:6px}
+.xflow .xf-need{font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:8px}
+.xflow .xf-not{font-size:12.5px;line-height:1.6;color:var(--danger);margin-top:8px;padding-left:8px;border-left:2px solid var(--danger-line)}
+.xflow .xf-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.xflow .xf-nums b{display:block;font-size:20px;font-weight:600;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.xflow .xf-nums span,.xflow .xf-a{font-size:12px;color:var(--muted)}
+.xflow .xf-nums i,.xflow .xf-a i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.xflow .xf-step{font-size:13px;line-height:1.6;color:var(--ink)}
+.xflow .xf-step b{font-weight:600}.xflow .xf-step .xf-sub{margin-left:8px;font-size:12px;color:var(--faint)}
+.xflow .xf-step p{margin:4px 0 0}.xflow .xf-hint{font-size:12.5px;color:var(--faint)}
+.xflow .xf-sk{padding:6px 0;border-top:1px dashed var(--line-soft)}
+.xflow .xf-sk:first-child{padding-top:0;border-top:0}
+.xflow .xf-sk b{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}
+.xflow .xf-sk span{display:block;font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:2px}
+.xflow .xf-sk em{display:block;font-style:normal;font-size:12px;color:var(--faint);margin-top:4px}
+.xflow .xf-can{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line-soft);background:#FAFCFE}
+.xflow .xf-can .xf-k{margin:0 4px 0 0;font-size:13px;font-weight:600;color:var(--ink)}
+.xflow #xfCan{display:flex;flex-wrap:wrap;gap:8px}
+.xflow .xf-tag{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--danger-line);background:#FDECEA;color:var(--danger)}
+.xflow .xf-tag.c0{background:#E1F3FC;border-color:#A6DAF2;color:#00649A}
+.xflow .xf-tag.c1{background:#E2F4E9;border-color:#A3D6B8;color:#16683A}
+.xflow .xf-tag.c2{background:#FBEEDF;border-color:#EAC392;color:#8F4A06}
+.xflow .xf-tag.c3{background:#EFEAFB;border-color:#C9BBF0;color:#5B3FA8}
+.xflow .xf-tag.c4{background:#DFF5F3;border-color:#9ED9D2;color:#0E6B62}
+.xflow .xf-tag.c5{background:#FCE8EF;border-color:#F1B3C7;color:#A12A55}
+@media (max-width:760px){.xflow .xf-grid{grid-template-columns:1fr}.xflow .xf-nav{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid var(--line-soft)}.xflow .xf-g{width:100%;margin:4px 8px 0}.xflow .xf-b{width:auto}.xflow .xf-info{grid-template-columns:1fr}.xflow .xf-info>div+div{border-left:0;border-top:1px solid var(--line-soft)}}
+@media (prefers-reduced-motion:reduce){.xflow .xe-main,.xflow .xe-sec,.xflow .xn.ml .xn-top{animation:none}.xflow .xf-ego{display:none}}
+.xflow .xf-can .xf-k small{display:block;font-size:11px;font-weight:400;color:var(--faint)}
+.xflow .xf-jd{display:inline-flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid}
+.xflow .xf-jd b{font-family:var(--mono);font-size:11.5px;font-weight:600;opacity:.8}
+.xflow .xf-jd em{font-style:normal;font-size:11.5px;font-weight:500;opacity:.85}
+.xflow .xf-jd.s-ok{background:#E2F4E9;border-color:#A3D6B8;color:#16683A}
+.xflow .xf-jd.s-dev{background:#FBEEDF;border-color:#EAC392;color:#8F4A06}
+.xflow .xf-jd.s-plan{background:#E1F3FC;border-color:#A6DAF2;color:#00649A}
+.xflow .xf-jd.s-idle{background:#F1F4F8;border-color:#D5E2EE;color:#516B85}
+.xflow .xf-top{display:grid;grid-template-columns:1.1fr 1fr;border-bottom:1px solid var(--line-soft)}
+.xflow .xf-top>div{padding:16px 20px;min-width:0}
+.xflow .xf-talk{border-left:1px solid var(--line-soft);background:#FAFCFE}
+.xflow .xf-talk p{margin:0;font-size:14px;line-height:1.75;color:var(--ink)}
+.xflow .xf-top .xf-role{font-size:15px;line-height:1.7}
+.xflow .xf-howto .xf-multi{display:inline-block;margin:0 6px 4px 0;padding:1px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
+.xflow .xf-g{font-size:14px;font-weight:800;color:var(--ink);margin:16px 12px 6px}
+.xflow .xf-item{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.xflow .xf-item .xf-b{flex:1;margin:0;min-width:0}
+.xflow .xf-chk{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;border:2px solid var(--accent-line);background:#fff;color:transparent;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.xflow .xf-chk:hover{border-color:var(--accent)}
+.xflow .xf-chk[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.xflow .xf-chk:disabled{opacity:.35;cursor:not-allowed}
+.xflow .xf-pick{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.xflow .xf-pick .box{width:18px;height:18px;border:2px solid currentColor;border-radius:4px}
+.xflow .xf-pick[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.xflow .xf-pick:disabled{border-color:var(--line);color:var(--faint);cursor:not-allowed}
+.xflow .xf-hd{align-items:center;row-gap:8px}
+.xflow .xf-hd h4{font-size:17px}
+.xflow .xf-info{grid-template-columns:.8fr 1.3fr 1fr}
+@media (max-width:760px){.xflow .xf-top{grid-template-columns:1fr}.xflow .xf-talk{border-left:0;border-top:1px solid var(--line-soft)}.xflow .xf-item{width:100%}}
+#cxExpertFlow{margin:0 0 22px;padding:0;overflow:hidden}
+#cxExpertFlow .cx-flow-header{padding:18px 20px 14px;border-bottom:1px solid var(--line-soft);background:linear-gradient(135deg,var(--accent-soft),var(--surface))}
+#cxExpertFlow .cx-flow-header h2{font-size:19px}#cxExpertFlow .cx-flow-header p{font-size:13.5px;color:var(--muted);margin-top:6px}
+#cxExpertFlow .xflow{border:0;border-radius:0;box-shadow:none;margin:0}
+#cxExpertFlow .xf-grid{grid-template-columns:168px minmax(0,1fr)}
+#cxExpertFlow .xf-nav{padding:16px 8px;display:block}
+#cxExpertFlow .xf-b{min-height:40px;font-size:14px;margin-bottom:4px}
+#cxExpertFlow .xf-info{grid-template-columns:.8fr 1.3fr 1fr}
+#cxExpertFlow .xf-lg{margin:0;flex-wrap:wrap;gap:6px 12px}
+#cxExpertFlow .xf-stage{padding:12px 12px 18px}
+#cxExpertFlow .xf-svg{min-width:0}
+#cxExpertFlow .xf-note{padding:10px 16px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line-soft)}
+#cxExpertFlow .xf-about{padding:12px 16px;border-bottom:1px solid var(--line-soft)}
+#cxExpertFlow .xf-about p{font-size:14px;line-height:1.6}
+#cxExpertFlow .xf-can{padding:10px 16px}
+#cxExpertFlow .xf-actions{padding:12px 16px;border-top:1px solid var(--line-soft);display:flex;justify-content:flex-end}
+#cxExpertFlow .xf-3d{overflow-x:auto;padding-bottom:4px}
+@media(max-width:760px){#cxExpertFlow .xf-grid{grid-template-columns:122px minmax(0,1fr)}#cxExpertFlow .xf-nav{border-bottom:0;border-right:1px solid var(--line-soft);padding:8px 4px}#cxExpertFlow .xf-b{font-size:12px;min-height:36px;white-space:normal;padding:6px}#cxExpertFlow .xf-g{font-size:12px;margin:10px 6px 4px;width:auto}#cxExpertFlow .xf-svg{min-width:630px;transform:none}#cxExpertFlow .xf-3d{margin:0}#cxExpertFlow .xf-info{grid-template-columns:1fr}#cxExpertFlow .xf-stage{padding:10px 8px}#cxExpertFlow .xf-lg{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#cxExpertFlow .xf-svg{transform:none}#cxExpertFlow .xe-main,#cxExpertFlow .xe-sec{animation:none}}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -940,6 +1066,12 @@ header.top .cx-chip{font-size:13px;color:var(--accent);background:var(--accent-s
 
   </section>
   
+
+<section class="agent-demo" id="cxExpertFlow" aria-labelledby="cxExpertFlowTitle">
+  <div class="cx-flow-header"><h2 id="cxExpertFlowTitle">資安數智專家｜處置流程</h2><p>從左側選擇專家，查看動態處置流程；點選流程節點可查看步驟說明與執行方式。</p></div>
+  <div class="xflow" id="cxPublicFlow"></div>
+  <div class="xf-note">情境示意，非真實執行。實際能力依已導入工具、授權、設定及功能版本而定；高風險操作須符合授權與安全條件。</div>
+</section>
 
   <!-- ===== 2026-10-15 v2：Agent Space 個人區 × 公司區 ===== -->
   <section class="cx-block cx-as2" id="cxAgentSpace">
@@ -1210,27 +1342,97 @@ header.top .cx-chip{font-size:13px;color:var(--accent);background:var(--accent-s
   send.addEventListener('click',()=>ask(input.value));input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ask(input.value);}});
 })();
 </script>
-<!-- 客戶體驗頁：獨立專家流程區塊 -->
-<style>
-#cx-expert-flow{--cx-blue:#007cbd;max-width:1100px;margin:28px auto;padding:24px;border:1px solid #d7e5ef;border-radius:16px;background:#fff;color:#16344e;font-family:system-ui,"Noto Sans TC",sans-serif;box-sizing:border-box}#cx-expert-flow *{box-sizing:border-box}#cx-expert-flow h2{margin:0 0 6px;font-size:24px;color:#16344e}#cx-expert-flow p{margin:8px 0;line-height:1.6}#cx-expert-flow .cx-f-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#cx-expert-flow button{font:inherit;border:1px solid #bfd6e6;border-radius:8px;background:#f5f9fc;color:#16344e;cursor:pointer;padding:10px 14px}#cx-expert-flow button[aria-selected=true]{color:#fff;background:var(--cx-blue);border-color:var(--cx-blue)}#cx-expert-flow .cx-f-scroller{overflow:auto;border:1px solid #e0eaf2;border-radius:12px}#cx-expert-flow svg{display:block;width:100%;min-width:740px;height:auto;background:#fff}#cx-expert-flow .cx-f-node{cursor:pointer;outline:none}#cx-expert-flow .cx-f-node:focus rect,#cx-expert-flow .cx-f-node:hover rect,#cx-expert-flow .cx-f-node.active rect{stroke:var(--cx-blue);stroke-width:3}#cx-expert-flow .cx-f-meta{padding:12px 0;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}#cx-expert-flow .cx-f-detail{padding:12px 16px;background:#f4f8fb;border-radius:8px;min-height:52px}#cx-expert-flow .cx-f-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}#cx-expert-flow .cx-f-note{font-size:13px;color:#536d81}@media(max-width:650px){#cx-expert-flow{margin:18px 8px;padding:14px}#cx-expert-flow h2{font-size:20px}}
-</style>
-<section id="cx-expert-flow" aria-labelledby="cx-f-heading"><h2 id="cx-f-heading">資安數智專家｜處置流程</h2><p>選擇專家，查看從偵測、查詢、分析到交付的處置流程；點選流程節點了解執行方式。</p><div class="cx-f-tabs" role="tablist" aria-label="專家"></div><div class="cx-f-meta"><span><i class="cx-f-dot" style="background:#168348"></i>可自動執行</span><span><i class="cx-f-dot" style="background:#b15c08"></i>授權後執行</span><span><i class="cx-f-dot" style="background:#d0281f"></i>需人工確認</span></div><div class="cx-f-scroller"></div><p class="cx-f-detail" aria-live="polite">點選任一流程節點查看執行方式。</p><p class="cx-f-note">流程為示意，實際能力依部署環境、工具、權限與功能上線狀態而定；此頁不執行任何真實處置。</p></section>
-<script>
-(()=>{
-'use strict';
-const data=[{"name":"法規遵循專家","lanes":[{"name":"01 / 弱點掃描","y":52,"h":106},{"name":"02 / 盤點與缺口監控","y":180,"h":106},{"name":"03 / 法規異動與證據包","y":308,"h":106},{"name":"EX / 決策","y":436,"h":106}],"nodes":[{"id":"points","x":48,"y":80,"w":140,"h":52,"label":"確認可掃次數","auth":"auto"},{"id":"create","x":260,"y":80,"w":140,"h":52,"label":"開始弱點掃描","auth":"cond"},{"id":"progress","x":472,"y":80,"w":140,"h":52,"label":"追蹤掃描進度","auth":"auto"},{"id":"report","x":684,"y":80,"w":140,"h":52,"label":"整理掃描報告","auth":"auto"},{"id":"csv","x":896,"y":80,"w":140,"h":52,"label":"下載弱點清單","auth":"auto"},{"id":"intent","x":48,"y":206,"w":140,"h":52,"label":"判斷合規需求","auth":"auto"},{"id":"baseline","x":260,"y":206,"w":140,"h":52,"label":"第一次合規盤點","auth":"auto","tag":"全量版開發中"},{"id":"dash","x":472,"y":206,"w":140,"h":52,"label":"合規總覽","auth":"auto"},{"id":"gap","x":684,"y":206,"w":140,"h":52,"label":"每期缺口比對","auth":"auto"},{"id":"list","x":896,"y":206,"w":140,"h":52,"label":"缺口清單","auth":"auto"},{"id":"lawchg","x":260,"y":334,"w":140,"h":52,"label":"法規異動提醒","auth":"auto","tag":"開發中"},{"id":"pack","x":472,"y":334,"w":140,"h":52,"label":"稽核資料包","auth":"auto","tag":"開發中"},{"id":"audit","x":684,"y":334,"w":140,"h":52,"label":"留下紀錄","auth":"auto"},{"id":"decide","x":896,"y":462,"w":140,"h":52,"label":"風險決策","auth":"human"}],"edges":[{"a":"points","b":"create","pts":null},{"a":"create","b":"progress","pts":null},{"a":"progress","b":"report","pts":null},{"a":"report","b":"csv","pts":null},{"a":"intent","b":"baseline","pts":null},{"a":"intent","b":"gap","pts":[[118,258],[118,274],[754,274],[754,258]]},{"a":"baseline","b":"dash","pts":null},{"a":"gap","b":"list","pts":null},{"a":"intent","b":"lawchg","pts":null},{"a":"intent","b":"pack","pts":null},{"a":"list","b":"audit","pts":null},{"a":"list","b":"decide","pts":null}]},{"name":"IT運維專家","lanes":[{"name":"01 / 提問或定時巡檢","y":52,"h":106},{"name":"02 / 查詢項目","y":180,"h":106},{"name":"03 / 執行與交付","y":308,"h":106},{"name":"EX / 例外","y":436,"h":106}],"nodes":[{"id":"input","x":48,"y":80,"w":140,"h":52,"label":"提問或定時巡檢","auth":"auto"},{"id":"classify","x":260,"y":80,"w":140,"h":52,"label":"判斷要查什麼","auth":"auto"},{"id":"ask3","x":472,"y":80,"w":140,"h":52,"label":"請你選一項","auth":"human"},{"id":"ops","x":48,"y":206,"w":140,"h":52,"label":"設備告警","auth":"auto"},{"id":"siem","x":260,"y":206,"w":140,"h":52,"label":"網路入侵事件","auth":"auto"},{"id":"edr","x":472,"y":206,"w":140,"h":52,"label":"電腦威脅事件","auth":"auto"},{"id":"case","x":684,"y":206,"w":140,"h":52,"label":"維修案件進度","auth":"auto"},{"id":"l2","x":260,"y":334,"w":140,"h":52,"label":"查詢資料","auth":"auto"},{"id":"deliver","x":472,"y":334,"w":140,"h":52,"label":"回覆查詢結果","auth":"auto"},{"id":"notify","x":684,"y":334,"w":140,"h":52,"label":"事件通知＋報告統整","auth":"cond"},{"id":"fail","x":260,"y":462,"w":140,"h":52,"label":"查詢失敗","auth":"auto"}],"edges":[{"a":"input","b":"classify","pts":null},{"a":"classify","b":"ask3","pts":null},{"a":"classify","b":"ops","pts":null},{"a":"classify","b":"siem","pts":null},{"a":"classify","b":"edr","pts":null},{"a":"classify","b":"case","pts":null},{"a":"ops","b":"l2","pts":null},{"a":"siem","b":"l2","pts":null},{"a":"edr","b":"l2","pts":null},{"a":"case","b":"l2","pts":null},{"a":"l2","b":"deliver","pts":null},{"a":"deliver","b":"notify","pts":null},{"a":"l2","b":"fail","pts":null}]},{"name":"資安監控專家","lanes":[{"name":"01 / 威脅巡檢與分級","y":52,"h":106},{"name":"02 / 通知","y":180,"h":106}],"nodes":[{"id":"trigger","x":48,"y":80,"w":140,"h":52,"label":"自動化巡檢","auth":"auto"},{"id":"pull","x":260,"y":80,"w":140,"h":52,"label":"收集各來源告警","auth":"auto"},{"id":"clean","x":472,"y":80,"w":140,"h":52,"label":"過濾重複告警","auth":"auto"},{"id":"digest","x":684,"y":80,"w":140,"h":52,"label":"建立巡檢摘要","auth":"auto"},{"id":"p1todo","x":896,"y":80,"w":140,"h":52,"label":"開立處理單","auth":"auto"},{"id":"mail","x":896,"y":206,"w":140,"h":52,"label":"事件通知＋報告統整","auth":"cond"}],"edges":[{"a":"trigger","b":"pull","pts":null},{"a":"pull","b":"clean","pts":null},{"a":"clean","b":"digest","pts":null},{"a":"digest","b":"p1todo","pts":null},{"a":"p1todo","b":"mail","pts":null}]},{"name":"端點安全專家","lanes":[{"name":"01 / 高風險預警待辦","y":52,"h":106},{"name":"02 / 隔離與溯源清除","y":180,"h":106},{"name":"03 / 解除隔離、留痕與報告","y":308,"h":106},{"name":"04 / ESXi 快照留痕","y":436,"h":106},{"name":"EX / 退回與人工處置","y":564,"h":106}],"nodes":[{"id":"query","x":48,"y":80,"w":140,"h":52,"label":"自動巡檢找威脅","auth":"auto"},{"id":"blacklist","x":260,"y":80,"w":140,"h":52,"label":"比對惡意程式名單","auth":"auto"},{"id":"detail","x":472,"y":80,"w":140,"h":52,"label":"查清事件細節","auth":"auto"},{"id":"todo","x":684,"y":80,"w":140,"h":52,"label":"開立處理單","auth":"auto"},{"id":"audit","x":896,"y":80,"w":140,"h":52,"label":"留下紀錄","auth":"auto"},{"id":"approve","x":48,"y":206,"w":140,"h":52,"label":"確認要隔離","auth":"human"},{"id":"guard","x":260,"y":206,"w":140,"h":52,"label":"安全檢查","auth":"auto"},{"id":"isolate","x":472,"y":206,"w":140,"h":52,"label":"威脅隔離","auth":"cond"},{"id":"forensic","x":684,"y":206,"w":140,"h":52,"label":"追查來源並清除","auth":"cond"},{"id":"recheck","x":896,"y":206,"w":140,"h":52,"label":"再檢查一次","auth":"auto"},{"id":"stop","x":48,"y":334,"w":140,"h":52,"label":"停止並說明原因","auth":"auto"},{"id":"records","x":260,"y":334,"w":140,"h":52,"label":"記錄每次動作","auth":"auto"},{"id":"report","x":684,"y":334,"w":140,"h":52,"label":"事件通知＋報告統整","auth":"cond"},{"id":"unisolate","x":896,"y":334,"w":140,"h":52,"label":"解除隔離","auth":"cond"},{"id":"snap","x":260,"y":462,"w":140,"h":52,"label":"ESXi 快照","auth":"cond"},{"id":"todo2","x":472,"y":462,"w":140,"h":52,"label":"開立待辦","auth":"auto"},{"id":"audit2","x":684,"y":462,"w":140,"h":52,"label":"留下紀錄","auth":"auto"},{"id":"out","x":896,"y":462,"w":140,"h":52,"label":"回覆結果","auth":"auto"},{"id":"manual","x":684,"y":590,"w":140,"h":52,"label":"資安人員接手","auth":"human"},{"id":"abn","x":896,"y":590,"w":140,"h":52,"label":"仍有異常","auth":"human"}],"edges":[{"a":"query","b":"blacklist","pts":null},{"a":"blacklist","b":"detail","pts":null},{"a":"detail","b":"todo","pts":null},{"a":"todo","b":"audit","pts":null},{"a":"todo","b":"approve","pts":null},{"a":"approve","b":"guard","pts":null},{"a":"guard","b":"isolate","pts":null},{"a":"guard","b":"stop","pts":null},{"a":"isolate","b":"forensic","pts":null},{"a":"forensic","b":"recheck","pts":null},{"a":"recheck","b":"unisolate","pts":null},{"a":"unisolate","b":"report","pts":null},{"a":"isolate","b":"records","pts":null},{"a":"forensic","b":"records","pts":null},{"a":"recheck","b":"abn","pts":[[1036,232],[1104,232],[1104,616],[1036,616]]},{"a":"abn","b":"manual","pts":null},{"a":"snap","b":"todo2","pts":null},{"a":"todo2","b":"audit2","pts":null},{"a":"audit2","b":"out","pts":null}]}];
-const root=document.getElementById('cx-expert-flow'); if(!root)return;
-const tabs=root.querySelector('.cx-f-tabs'),stage=root.querySelector('.cx-f-scroller'),detail=root.querySelector('.cx-f-detail');
-const ns='http://www.w3.org/2000/svg',colors={auto:'#168348',cond:'#b15c08',human:'#d0281f'},auth={auto:'可自動執行',cond:'授權後執行',human:'需人工確認'};
-function el(tag,attrs={},txt){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(txt!=null)n.textContent=txt;return n;}
-function path(a,b){let ax=a.x+a.w/2,bx=b.x+b.w/2,ay=a.y+a.h/2,by=b.y+b.h/2;if(Math.abs(ay-by)<12)return ax<bx?[[a.x+a.w,ay],[b.x,by]]:[[a.x,ay],[b.x+b.w,by]];const sy=by>ay?a.y+a.h:a.y,ey=by>ay?b.y:b.y+b.h,m=(sy+ey)/2;return [[ax,sy],[ax,m],[bx,m],[bx,ey]];}
-function show(i){const d=data[i];Array.from(tabs.children).forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)));detail.textContent='點選任一流程節點查看執行方式。';const h=Math.max(...d.lanes.map(l=>l.y+l.h),...d.nodes.map(n=>n.y+n.h))+22;const s=el('svg',{viewBox:`0 0 1135 ${h}`,role:'group','aria-label':d.name+'流程'});const defs=el('defs');const marker=el('marker',{id:'cx-f-arrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto'});marker.append(el('path',{d:'M0 0 L10 5 L0 10 Z',fill:'#7b9aba'}));defs.append(marker);s.append(defs);
-for(const l of d.lanes){s.append(el('rect',{x:22,y:l.y,width:1090,height:l.h,rx:12,fill:'#f1f6fa'}));s.append(el('text',{x:38,y:l.y+18,fill:'#607f97','font-size':13,'font-weight':600},l.name));}
-const by=Object.fromEntries(d.nodes.map(n=>[n.id,n]));for(const e of d.edges){if(!by[e.a]||!by[e.b])continue;const p=e.pts||path(by[e.a],by[e.b]);s.append(el('path',{d:'M'+p.map(a=>a.join(',')).join(' L'),fill:'none',stroke:'#7b9aba','stroke-width':2,'stroke-linejoin':'round','marker-end':'url(#cx-f-arrow)'}));}
-for(const n of d.nodes){const g=el('g',{class:'cx-f-node',tabindex:0,role:'button','aria-label':n.label+' '+(n.tag||auth[n.auth]||'')});g.append(el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:9,fill:'#fff',stroke:'#c5d8e8','stroke-width':1.5}));g.append(el('circle',{cx:n.x+13,cy:n.y+18,r:4.5,fill:n.tag?'#8494a0':colors[n.auth]||'#8494a0'}));const chars=Array.from(n.label),parts=chars.length>7?[chars.slice(0,7).join(''),chars.slice(7).join('')]:[n.label];parts.forEach((p,k)=>g.append(el('text',{x:n.x+24,y:n.y+(parts.length===1?22:17)+k*15,fill:'#16344e','font-size':14,'font-weight':600},p)));if(n.tag)g.append(el('text',{x:n.x+24,y:n.y+n.h-5,fill:'#697e8e','font-size':10},n.tag));const pick=()=>{s.querySelectorAll('.active').forEach(a=>a.classList.remove('active'));g.classList.add('active');detail.textContent=n.label+'｜'+(n.tag||auth[n.auth]||'流程步驟');};g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});s.append(g);}
-stage.replaceChildren(s);}
-data.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=d.name;b.addEventListener('click',()=>show(i));tabs.append(b);});show(0);
+<script id="cx-public-flow-js">
+(function(){'use strict';
+const EXPERTS=[{"id":"gov","phase":"事前","name":"法規遵循專家","flow":{"lanes":[{"name":"01 / 弱點掃描","y":52,"h":106},{"name":"02 / 盤點與缺口監控","y":180,"h":106},{"name":"03 / 法規異動與證據包","y":308,"h":106},{"name":"EX / 決策","y":436,"h":106,"exception":true}],"phases":[{"name":"掃描","x":300},{"name":"盤點／監控","x":620},{"name":"交付","x":960}],"nodes":[{"id":"points","x":48,"y":80,"w":140,"h":52,"auth":"auto","label":"確認可掃次數","sub":"剩餘／已用／暫扣"},{"id":"create","x":260,"y":80,"w":140,"h":52,"auth":"cond","label":"開始弱點掃描","sub":"選設備送掃描"},{"id":"progress","x":472,"y":80,"w":140,"h":52,"auth":"auto","label":"追蹤掃描進度","sub":"是否完成、報告生成"},{"id":"report","x":684,"y":80,"w":140,"h":52,"auth":"auto","label":"整理掃描報告","sub":"合規／損害／修補建議"},{"id":"csv","x":896,"y":80,"w":140,"h":52,"auth":"auto","label":"下載弱點清單","sub":"CSV 匯出"},{"id":"intent","x":48,"y":206,"w":140,"h":52,"auth":"auto","label":"判斷合規需求","sub":"辨識盤點或缺口需求"},{"id":"baseline","x":260,"y":206,"w":140,"h":52,"auth":"auto","label":"第一次合規盤點","sub":"SoA／93 項＋法規比對","tag":"全量版開發中"},{"id":"dash","x":472,"y":206,"w":140,"h":52,"auth":"auto","label":"合規總覽","sub":"盤點基準"},{"id":"gap","x":684,"y":206,"w":140,"h":52,"auth":"auto","label":"每期缺口比對","sub":"前後期比對"},{"id":"list","x":896,"y":206,"w":140,"h":52,"auth":"auto","label":"缺口清單","sub":"未改善缺口"},{"id":"lawchg","x":260,"y":334,"w":140,"h":52,"auth":"auto","label":"法規異動提醒","sub":"規劃中","tag":"開發中"},{"id":"pack","x":472,"y":334,"w":140,"h":52,"auth":"auto","label":"稽核資料包","sub":"規劃中","tag":"開發中"},{"id":"audit","x":684,"y":334,"w":140,"h":52,"auth":"auto","label":"留下紀錄","sub":"每次動作留痕"},{"id":"decide","x":896,"y":462,"w":140,"h":52,"auth":"human","label":"風險決策","sub":"決策權在使用者"}],"edges":[{"from":"points","to":"create","label":"點數足夠","kind":"emphasis"},{"from":"create","to":"progress","label":"送掃描","kind":"emphasis"},{"from":"progress","to":"report","label":"報告生成","kind":"emphasis"},{"from":"report","to":"csv","label":"匯出","kind":"dashed"},{"from":"intent","to":"baseline","label":"要求盤點","kind":"default"},{"from":"intent","to":"gap","label":"更新／缺口／上次","kind":"emphasis","pts":[[118,258],[118,274],[754,274],[754,258]]},{"from":"baseline","to":"dash","label":"基準","kind":"default"},{"from":"gap","to":"list","label":"比對結果","kind":"emphasis"},{"from":"intent","to":"lawchg","label":"法規異動","kind":"dashed"},{"from":"intent","to":"pack","label":"證據打包","kind":"dashed"},{"from":"list","to":"audit","label":"留痕","kind":"emphasis"},{"from":"list","to":"decide","label":"交付","kind":"dashed"}],"mainline":["points","create","progress","report","intent","gap","list","audit"]},"skills":["法規遵循書","弱點掃描程序"],"sum":"定期弱點掃描與合規缺口追蹤","role":"掌握弱點掃描進度、整理報告及修補建議，對照 ISO 27001 並追蹤改善缺口。","tags":["定期弱點掃描","掃描報告整理","ISO 27001 盤點","缺口比對","法規異動提醒（開發中）"],"demo":"compliance"},{"id":"itops","phase":"事中","name":"IT 運維專家","flow":{"lanes":[{"name":"01 / 提問或定時巡檢","y":52,"h":106},{"name":"02 / 查詢項目","y":180,"h":106},{"name":"03 / 執行與交付","y":308,"h":106},{"name":"EX / 例外","y":436,"h":106,"exception":true}],"phases":[{"name":"接收","x":300},{"name":"查詢","x":620},{"name":"交付","x":900}],"nodes":[{"id":"input","x":48,"y":80,"w":140,"h":52,"auth":"auto","label":"提問或定時巡檢","sub":"取得使用者查詢需求"},{"id":"classify","x":260,"y":80,"w":140,"h":52,"auth":"auto","label":"判斷要查什麼","sub":"辨識查詢類別"},{"id":"ask3","x":472,"y":80,"w":140,"h":52,"auth":"human","label":"請你選一項","sub":"三選一確認"},{"id":"ops","x":48,"y":206,"w":140,"h":52,"auth":"auto","label":"設備告警","sub":"運維／設備／告警"},{"id":"siem","x":260,"y":206,"w":140,"h":52,"auth":"auto","label":"網路入侵事件","sub":"入侵／SIEM／SOC"},{"id":"edr","x":472,"y":206,"w":140,"h":52,"auth":"auto","label":"電腦威脅事件","sub":"端點／防毒／威脅"},{"id":"case","x":684,"y":206,"w":140,"h":52,"auth":"auto","label":"維修案件進度","sub":"維修案件"},{"id":"l2","x":260,"y":334,"w":140,"h":52,"auth":"auto","label":"查詢資料","sub":"依授權範圍查詢"},{"id":"deliver","x":472,"y":334,"w":140,"h":52,"auth":"auto","label":"回覆查詢結果","sub":"呈現查詢結果"},{"id":"notify","x":684,"y":334,"w":140,"h":52,"auth":"cond","label":"事件通知＋報告統整","sub":"所有事件"},{"id":"fail","x":260,"y":462,"w":140,"h":52,"auth":"auto","label":"查詢失敗","sub":"依失敗規則回應"}],"edges":[{"from":"input","to":"classify","label":"原文","kind":"emphasis"},{"from":"classify","to":"ask3","label":"不明確","kind":"dashed"},{"from":"classify","to":"ops","label":"","kind":"emphasis"},{"from":"classify","to":"siem","label":"","kind":"emphasis"},{"from":"classify","to":"edr","label":"","kind":"emphasis"},{"from":"classify","to":"case","label":"","kind":"emphasis"},{"from":"ops","to":"l2","label":"","kind":"emphasis"},{"from":"siem","to":"l2","label":"","kind":"emphasis"},{"from":"edr","to":"l2","label":"","kind":"emphasis"},{"from":"case","to":"l2","label":"","kind":"emphasis"},{"from":"l2","to":"deliver","label":"結果","kind":"emphasis"},{"from":"deliver","to":"notify","label":"通知","kind":"emphasis"},{"from":"l2","to":"fail","label":"失敗","kind":"security"}],"mainline":["input","classify","ops","l2","deliver","notify"]},"skills":["IT事件與資安事件書"],"sum":"7×24 IT 設備巡檢及異常通報","role":"查詢設備告警、資安事件、維修案件進度，定時巡檢並通知結果。","tags":["自動化巡檢","設備告警查詢","資安事件查詢","維修案件進度","結果通知"],"demo":"itops"},{"id":"mon","phase":"事中","name":"資安監控專家","flow":{"lanes":[{"name":"01 / 威脅巡檢與分級","y":52,"h":106},{"name":"02 / 通知","y":180,"h":106}],"phases":[{"name":"巡檢","x":300},{"name":"摘要","x":700},{"name":"P1","x":960}],"nodes":[{"id":"trigger","x":48,"y":80,"w":140,"h":52,"auth":"auto","label":"自動化巡檢","sub":"排程或手動"},{"id":"pull","x":260,"y":80,"w":140,"h":52,"auth":"auto","label":"收集各來源告警","sub":"SIEM＋S1EDR"},{"id":"clean","x":472,"y":80,"w":140,"h":52,"auth":"auto","label":"過濾重複告警","sub":"彙整並去除重複告警"},{"id":"digest","x":684,"y":80,"w":140,"h":52,"auth":"auto","label":"建立巡檢摘要","sub":"每次必建"},{"id":"p1todo","x":896,"y":80,"w":140,"h":52,"auth":"auto","label":"開立處理單","sub":"一風險一筆"},{"id":"mail","x":896,"y":206,"w":140,"h":52,"auth":"cond","label":"事件通知＋報告統整","sub":"收件人須明確提供"}],"edges":[{"from":"trigger","to":"pull","label":"時間窗","kind":"emphasis"},{"from":"pull","to":"clean","label":"告警","kind":"emphasis"},{"from":"clean","to":"digest","label":"整理後","kind":"emphasis"},{"from":"digest","to":"p1todo","label":"有 P1","kind":"emphasis"},{"from":"p1todo","to":"mail","label":"已確認 email","kind":"default"}],"mainline":["trigger","pull","clean","digest","p1todo"]},"skills":["即時威脅偵測與分級告警"],"sum":"7×24 威脅監控與分級研判","role":"彙整 SIEM 與 EDR 告警、去重收斂，識別高風險事件並建立待辦與通知。","tags":["自動化巡檢","過濾重複告警","風險分級","P1 通報"],"demo":"soc"},{"id":"ep","phase":"事中","name":"端點安全專家","flow":{"lanes":[{"name":"01 / 高風險預警待辦","y":52,"h":106},{"name":"02 / 隔離與溯源清除","y":180,"h":106},{"name":"03 / 解除隔離、留痕與報告","y":308,"h":106},{"name":"04 / ESXi 快照留痕","y":436,"h":106},{"name":"EX / 退回與人工處置","y":564,"h":106,"exception":true}],"phases":[{"name":"預警","x":300},{"name":"處置","x":620},{"name":"結案","x":960}],"nodes":[{"id":"query","x":48,"y":80,"w":140,"h":52,"auth":"auto","label":"自動巡檢找威脅","sub":"SIEM＋S1EDR 近 24h"},{"id":"blacklist","x":260,"y":80,"w":140,"h":52,"auth":"auto","label":"比對惡意程式名單","sub":"僅 S1EDR"},{"id":"detail","x":472,"y":80,"w":140,"h":52,"auth":"auto","label":"查清事件細節","sub":"確認事件資訊"},{"id":"todo","x":684,"y":80,"w":140,"h":52,"auth":"auto","label":"開立處理單","sub":"高風險待辦"},{"id":"audit","x":896,"y":80,"w":140,"h":52,"auth":"auto","label":"留下紀錄","sub":"有有效預警時"},{"id":"approve","x":48,"y":206,"w":140,"h":52,"auth":"human","label":"確認要隔離","sub":"摘要＋風險提示"},{"id":"guard","x":260,"y":206,"w":140,"h":52,"auth":"auto","label":"安全檢查","sub":"確認操作範圍與保護條件"},{"id":"isolate","x":472,"y":206,"w":140,"h":52,"auth":"cond","label":"威脅隔離","sub":"網路隔離"},{"id":"forensic","x":684,"y":206,"w":140,"h":52,"auth":"cond","label":"追查來源並清除","sub":"攻擊鏈調查"},{"id":"recheck","x":896,"y":206,"w":140,"h":52,"auth":"auto","label":"再檢查一次","sub":"確認無殘留"},{"id":"stop","x":48,"y":334,"w":140,"h":52,"auth":"auto","label":"停止並說明原因","sub":"安全檢核未過"},{"id":"records","x":260,"y":334,"w":140,"h":52,"auth":"auto","label":"記錄每次動作","sub":"每次處置必做"},{"id":"report","x":684,"y":334,"w":140,"h":52,"auth":"cond","label":"事件通知＋報告統整","sub":"使用者要求才產出"},{"id":"unisolate","x":896,"y":334,"w":140,"h":52,"auth":"cond","label":"解除隔離","sub":"複查無異常"},{"id":"snap","x":260,"y":462,"w":140,"h":52,"auth":"cond","label":"ESXi 快照","sub":"建立／還原"},{"id":"todo2","x":472,"y":462,"w":140,"h":52,"auth":"auto","label":"開立待辦","sub":"先建待辦"},{"id":"audit2","x":684,"y":462,"w":140,"h":52,"auth":"auto","label":"留下紀錄","sub":"再寫稽核"},{"id":"out","x":896,"y":462,"w":140,"h":52,"auth":"auto","label":"回覆結果","sub":"結論／理由／下一步"},{"id":"manual","x":684,"y":590,"w":140,"h":52,"auth":"human","label":"資安人員接手","sub":"資安工程師接手"},{"id":"abn","x":896,"y":590,"w":140,"h":52,"auth":"human","label":"仍有異常","sub":"保持隔離"}],"edges":[{"from":"query","to":"blacklist","label":"S1EDR","kind":"emphasis"},{"from":"blacklist","to":"detail","label":"命中","kind":"emphasis"},{"from":"detail","to":"todo","label":"補查後","kind":"emphasis"},{"from":"todo","to":"audit","label":"有效預警","kind":"dashed"},{"from":"todo","to":"approve","label":"請求處置","kind":"emphasis"},{"from":"approve","to":"guard","label":"確認","kind":"emphasis"},{"from":"guard","to":"isolate","label":"通過","kind":"emphasis"},{"from":"guard","to":"stop","label":"未通過","kind":"security"},{"from":"isolate","to":"forensic","label":"已隔離","kind":"emphasis"},{"from":"forensic","to":"recheck","label":"掃描後","kind":"emphasis"},{"from":"recheck","to":"unisolate","label":"無異常","kind":"emphasis"},{"from":"unisolate","to":"report","label":"要求時","kind":"dashed"},{"from":"isolate","to":"records","label":"留痕","kind":"dashed"},{"from":"forensic","to":"records","label":"留痕","kind":"dashed"},{"from":"recheck","to":"abn","label":"仍有異常","kind":"security","pts":[[1036,232],[1104,232],[1104,616],[1036,616]]},{"from":"abn","to":"manual","label":"人工介入","kind":"security"},{"from":"snap","to":"todo2","label":"結果事件","kind":"emphasis"},{"from":"todo2","to":"audit2","label":"留痕","kind":"emphasis"},{"from":"audit2","to":"out","label":"輸出","kind":"emphasis"}],"mainline":["query","blacklist","detail","todo","approve","guard","isolate","forensic","recheck","unisolate","report"]},"skills":["端點威脅隔離與溯源清除流程","快照結果與處置紀錄"],"sum":"端點威脅巡檢、隔離、清除及復網","role":"追查端點事件，經適當授權與安全檢查後執行隔離、掃描與清除，確認無異常再解除隔離。","tags":["自動化巡檢","授權隔離","追查來源及清除","複查後復網","處置紀錄"],"demo":"endpoint"}];
+const XF=document.getElementById('cxPublicFlow');if(!XF)return;
+const BLUE='#5F86CC',DOT={auto:'#1C8449',cond:'#B15C08',human:'#D0281F'},AT={auto:'可自動',cond:'可授權',human:'須人工'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function autoPts(a,b){
+  const acx=a.x+a.w/2,bcx=b.x+b.w/2,ay=a.y+a.h/2,by=b.y+b.h/2;
+  if(Math.abs(ay-by)<12) return acx<bcx?[[a.x+a.w,ay],[b.x,by]]:[[a.x,ay],[b.x+b.w,by]];
+  if(by>ay){const m=(a.y+a.h+b.y)/2;return acx===bcx?[[acx,a.y+a.h],[bcx,b.y]]:[[acx,a.y+a.h],[acx,m],[bcx,m],[bcx,b.y]];}
+  const m=(b.y+b.h+a.y)/2;return acx===bcx?[[acx,a.y],[bcx,b.y+b.h]]:[[acx,a.y],[acx,m],[bcx,m],[bcx,b.y+b.h]];
+}
+const tw=t=>[...t].reduce((s,c)=>s+(c.charCodeAt(0)<256?9.2:16.5),0);/* 估字寬（16px） */
+const VS='弱點掃描',MS='MDR 端點防護',SI='SIEM 入侵偵測',MSI='MDR 端點防護＋SIEM 入侵偵測',EX='ESXi 備份';
+const XT={
+  gov:{points:VS,create:VS,progress:VS,report:VS,csv:VS},
+  itops:{siem:SI,edr:MS},
+  mon:{pull:MSI,clean:MSI,digest:MSI,p1todo:MSI},
+  ep:{query:MSI,blacklist:MS,detail:MSI,guard:MS,isolate:MS,forensic:MS,recheck:MS,unisolate:MS,snap:EX}
+};
+/* 長名稱拆兩行：英文在空白處斷，中文對半斷 */
+const lines=(t,av)=>{if(tw(t)<=av)return [t];const cs=[...t];let k=Math.ceil(cs.length/2);
+  const sp=t.indexOf(' ',Math.floor(t.length/3));if(sp>0&&sp<t.length-2)return [t.slice(0,sp),t.slice(sp+1)];return [cs.slice(0,k).join(''),cs.slice(k).join('')];};
+const plen=p=>p.slice(1).reduce((s,q,i)=>s+Math.hypot(q[0]-p[i][0],q[1]-p[i][1]),0);
+function svgFor(F,xid){
+  const TL=XT[xid]||{};
+  const by={};F.nodes.forEach(n=>by[n.id]=n);
+  const ys=F.lanes.flatMap(l=>[l.y,l.y+l.h]),top=Math.min(...ys)-36,bot=Math.max(...ys)+6;
+  const ptsOf=e=>e.pts||autoPts(by[e.from],by[e.to]);
+  const D=p=>'M'+p.map(q=>q.join(',')).join(' L');
+  let s=`<svg class="xf-svg" viewBox="18 ${top} 1112 ${bot-top}" role="img" aria-label="${esc(F.lanes.map(l=>l.name).join('、'))}"><defs>`+
+    [['b','#7A9CD6'],['r','#E0A29D'],['g','#A9BACB']].map(([k,c])=>`<marker id="xa-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>`).join('')+`<filter id="xsh" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0C2645" flood-opacity=".12"/></filter></defs>`;
+  F.lanes.forEach(l=>{s+=`<rect x="30" y="${l.y+7}" width="1090" height="${l.h}" rx="16" fill="${l.exception?'#F1D9D7':'#DCE3EC'}"/><rect x="30" y="${l.y}" width="1090" height="${l.h}" rx="16" fill="${l.exception?'#FCF1F0':'#F3F6FA'}"/><line class="xr" x1="44" x2="1106" y1="${l.y+l.h/2}" y2="${l.y+l.h/2}"/><text class="xl" x="46" y="${l.y+20}">${esc(l.name)}</text>`;});
+  F.phases.forEach(p=>{s+=`<text class="xp" x="${p.x}" y="${top+22}" text-anchor="middle">${esc(p.name)}</text>`;});
+  let labs='';
+  F.edges.forEach(e=>{
+    const p=ptsOf(e),d=D(p),k=e.kind||'default';
+    if(k==='emphasis') s+=`<path class="xe-glow" d="${d}"/><path class="xe-main" d="${d}" marker-end="url(#xa-b)"/>`;
+    else if(k==='security') s+=`<path class="xe-sec" d="${d}" marker-end="url(#xa-r)"/>`;
+    else s+=`<path class="xe-sub${k==='dashed'?' dash':''}" d="${d}" marker-end="url(#xa-g)"/>`;
+    if(e.label){let best=-1,m=null,hz=true;for(let i=1;i<p.length;i++){const L=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(L>best){best=L;m=[(p[i][0]+p[i-1][0])/2,(p[i][1]+p[i-1][1])/2];hz=p[i][1]===p[i-1][1];}}
+      const w=Math.round(tw(e.label)*15/16)+20,x=hz?m[0]-w/2:m[0]+8,y=hz?m[1]-24:m[1]-11;
+      labs+=`<g class="xe-l ${k}"><rect x="${x}" y="${y}" width="${w}" height="22" rx="7"/><text x="${x+w/2}" y="${y+16}" text-anchor="middle">${esc(e.label)}</text></g>`;}
+  });
+  /* 主線：依序串起相鄰步驟的路徑，算出小車抵達每一站的時間 */
+  const ml=F.mainline;let ego='',acc=0;const arrive={};arrive[ml[0]]=0;
+  const segs=[];
+  for(let i=1;i<ml.length;i++){const e=F.edges.find(x=>x.from===ml[i-1]&&x.to===ml[i]);
+    if(e){const p=ptsOf(e);segs.push((segs.length?' L':'M')+p.map(q=>q.join(',')).join(' L'));acc+=plen(p);}
+    else{const n=by[ml[i]];segs.push((segs.length?' L':'M')+`${n.x},${n.y+n.h/2}`);acc+=40;}
+    arrive[ml[i]]=acc;}
+  const dur=Math.max(8,acc/120);
+  F.nodes.forEach(n=>{
+    const cy=n.y+n.h/2,av=n.w-40,L=lines(n.label,av),two=L.length>1,tool=TL[n.id];
+    const y1=n.tag?(two?cy-14:cy-4):(two?cy-3:cy+5.5),tagY=two?cy+23:cy+18;
+    const txt=L.map((t,i)=>`<text class="xn-t" x="${n.x+28}" y="${y1+i*18}"${tw(t)>av?` textLength="${av}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(t)}</text>`).join('');
+    s+=`<g class="xn${tool?' tool':''}" data-id="${n.id}" tabindex="0" role="button"><title>${esc(n.label)}｜${esc(n.sub||'')}${tool?`｜需搭配：${esc(tool)}`:''}</title>`+
+      `<rect class="xn-side" x="${n.x}" y="${n.y+8}" width="${n.w}" height="${n.h}" rx="12" filter="url(#xsh)"/><rect class="xn-top" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="12"/><circle cx="${n.x+16}" cy="${y1-5.5}" r="5" fill="${DOT[n.auth]}"/>`+
+      txt+(n.tag?`<text class="xn-g" x="${n.x+28}" y="${tagY}">${esc(n.tag)}</text>`:'')+`</g>`;
+  });
+  s+=labs;
+  /* 不放移動小車 */
+  return s+'</svg>';
+}
+
+const ORDER=[['事前',['gov']],['事中',['itops','mon','ep']]];
+const XE=id=>EXPERTS.find(e=>e.id===id);
+const $=id=>document.getElementById(id);
+const AT2={auto:'自動執行',cond:'授權後自動',human:'需要人確認'};
+XF.innerHTML=`<div class="xf-about"><div class="xf-sum" id="cxFlowSum"></div><p id="cxFlowRole"></p></div>
+<div class="xf-can"><span class="xf-k">可以做到</span><span id="xfCan"></span></div>
+<div class="xf-grid"><nav class="xf-nav" aria-label="選擇專家"><div class="xf-g" style="margin-top:0">選擇要了解的專家</div>${ORDER.map(([ph,ids])=>`<div class="xf-g">${ph}</div>`+ids.map(id=>`<button type="button" class="xf-b" data-x="${id}" aria-pressed="false">${esc(XE(id).name)}</button>`).join('')).join('')}</nav>
+<div class="xf-stage"><div class="xf-hd"><h4 id="cxFlowTitle"></h4><span class="xf-lg"><span><i class="ln" style="background:#7A9CD6"></i>主要流程</span><span><i class="ln" style="background:#E0A29D"></i>退回</span><span><i style="background:#1C8449"></i>自動執行</span><span><i style="background:#B15C08"></i>授權後自動</span><span><i style="background:#D0281F"></i>需要人確認</span><span><i class="bx"></i>需搭配資安工具</span></span></div><div class="xf-3d" id="cxFlowSvg"></div></div></div>
+<div class="xf-info"><div><div class="xf-k">步驟分布</div><div class="xf-nums" id="cxFlowNums"></div></div><div><div class="xf-k">步驟說明</div><div class="xf-step" id="cxFlowStep" aria-live="polite"></div></div><div><div class="xf-k">內建技能</div><div id="cxFlowSkills"></div></div></div><div class="xf-actions"><button type="button" class="agent-try" id="cxFlowTry">點我體驗 →</button></div>`;
+let active;
+function show(id){const x=XE(id);if(!x)return;active=x;
+ XF.querySelectorAll('.xf-b').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.x===id)));
+ $('cxFlowSum').textContent=x.sum;$('cxFlowRole').textContent=x.role;$('cxFlowTitle').textContent=x.name;
+ $('xfCan').innerHTML=x.tags.map((t,i)=>`<span class="xf-tag c${i%6}">${esc(t)}</span>`).join('');
+ $('cxFlowSvg').innerHTML=svgFor(x.flow,x.id);
+ const count={auto:0,cond:0,human:0};x.flow.nodes.forEach(n=>count[n.auth]++);
+ $('cxFlowNums').innerHTML=Object.keys(count).map(k=>`<div><b>${count[k]}</b><span><i style="background:${DOT[k]}"></i>${AT2[k]}</span></div>`).join('');
+ $('cxFlowSkills').innerHTML=x.skills.map(t=>`<div class="xf-sk"><b>${esc(t)}</b></div>`).join('');
+ $('cxFlowStep').innerHTML='<span class="xf-hint">點流程圖上的步驟看說明</span>';
+ const by=Object.fromEntries(x.flow.nodes.map(n=>[n.id,n]));
+ XF.querySelectorAll('.xn').forEach(g=>{const pick=()=>{const n=by[g.dataset.id];XF.querySelectorAll('.xn.on').forEach(a=>a.classList.remove('on'));g.classList.add('on');const tool=(XT[x.id]||{})[n.id];$('cxFlowStep').innerHTML=`<b>${esc(n.label)}</b><p>${esc(n.sub||'')}</p>${n.tag?`<p>${esc(n.tag)}</p>`:''}${tool?`<p class="xf-tool">需搭配：${esc(tool)}</p>`:''}<p class="xf-a"><i style="background:${DOT[n.auth]}"></i>${AT2[n.auth]}</p>`;};g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});});
+}
+XF.querySelectorAll('.xf-b').forEach(b=>b.addEventListener('click',()=>show(b.dataset.x)));
+$('cxFlowTry').addEventListener('click',()=>{const b=document.querySelector('#agentExperience [data-agent-demo="'+active.demo+'"]');if(b)b.click();});
+show('ep');
 })();
-</script>  
+</script>
 </body>
 </html>
