@@ -1201,6 +1201,162 @@ header.top .cx-chip{font-size:13px;color:var(--accent);background:var(--accent-s
     </figure>
   </section>
 
+  <!-- ===== 2026-12-10：隱私說明 + AI 點數試算 ===== -->
+<style id="cxp-css">
+.cxp .eb{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.cxp h2{margin-top:4px}
+.cxp h3{font-size:14px;color:var(--accent);margin:0 0 8px}
+.cxp .card{border:1px solid var(--line);border-radius:11px;background:#fff;padding:12px 16px}
+.cxp-stages{display:grid;gap:10px}
+.cxp-stg{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:stretch}
+.cxp-pill{border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;border:1px solid}
+.cxp-pill strong{font-family:var(--serif);font-size:16px}.cxp-pill small{font-size:12px;font-weight:600}
+.cxp-stg.s1 .cxp-pill{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.cxp-stg.s2 .cxp-pill{background:#EEF4FA;border-color:#C3D6EA;color:#2B5C8C}
+.cxp-stg.s3 .cxp-pill{background:#E2F4E9;border-color:#A3D6B8;color:#1C8449}
+.cxp-stg ul{list-style:none;margin:0;padding:10px 4px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:11px;background:#fff}
+.cxp-stg li{padding:2px 14px;border-left:1px dashed var(--line)}.cxp-stg li:first-child{border-left:0}
+.cxp-stg li b{display:block;font-size:14px;margin-bottom:2px}.cxp-stg li span{font-size:12.5px;color:var(--muted);line-height:1.55}
+.cxp-perm{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;margin-top:12px}
+.cxp-lvs{display:flex;align-items:stretch;gap:6px}
+.cxp-lv{flex:1;text-align:center;border:1px solid var(--line-soft);border-radius:10px;padding:8px 6px;background:var(--surface-2)}
+.cxp-lv b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:11px}
+.cxp-lv strong{display:block;font-size:13.5px;margin-top:4px}.cxp-lv span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.cxp-lv.hl{border-color:#EAC392;background:#FBEEDF}.cxp-lv.hl b{background:#B15C08}
+.cxp-ar{align-self:center;color:var(--accent);font-weight:800}
+.cxp-tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:6px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);vertical-align:1px}
+.cxp-mgr{margin-top:12px;text-align:center;font-size:12.5px;color:var(--muted)}.cxp-mgr b{color:var(--ink);margin-right:8px}
+.cxp-info{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;margin-bottom:12px}
+.cxp-fx{font-size:12.5px;text-align:center;padding:8px 10px;border-radius:8px;background:var(--surface-2);border:1px dashed var(--line);margin:0}
+.cxp-sm{font-size:11.5px;color:var(--muted);margin-top:6px}
+.cxp-pk{list-style:none;margin:0;padding:0}.cxp-pk li{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:baseline;font-size:12.5px;padding:3px 0;border-bottom:1px dashed var(--line-soft)}
+.cxp-pk li:last-child{border:0}.cxp-pk b{color:var(--accent)}.cxp-pk span{color:var(--muted)}.cxp-pk strong{font-family:var(--mono)}
+.cxp-ctl{list-style:none;margin:0;padding:0;font-size:12.5px;color:var(--muted)}.cxp-ctl li{padding:3px 0}.cxp-ctl li::before{content:"› ";color:var(--accent);font-weight:800}
+.cxp-cg{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-bottom:12px}
+.cxp-fix{text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:10px}.cxp-fix b{color:var(--accent)}
+.cxp-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px}
+.cxp-chip{font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface-2);border:1px solid var(--line-soft);border-radius:999px;padding:5px 12px;cursor:pointer;transition:all .15s}
+.cxp-chip:hover,.cxp-chip.on{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.cxp-fd label{display:block;text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.cxp-fg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;align-items:end}
+#cxPoints select,#cxPoints input{width:100%;height:40px;padding:0 12px;text-align:center;text-align-last:center;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:14px;font-family:var(--mono);-webkit-appearance:none;appearance:none}
+#cxPoints select{font-family:var(--sans);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23516B85' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding:0 32px}
+#cxPoints input#cxpPts{background:var(--accent-soft);color:var(--accent);font-weight:700;border-color:var(--accent-line)}
+#cxPoints input::-webkit-outer-spin-button,#cxPoints input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#cxPoints input[type=number]{-moz-appearance:textfield}
+.cxp-spin{position:relative;display:block}#cxPoints .cxp-spin input{padding:0 34px}
+.cxp-sb{position:absolute;top:4px;right:4px;bottom:4px;width:24px;display:flex;flex-direction:column;gap:2px}
+.cxp-sb button{flex:1;border:0;border-radius:4px;background:var(--surface-2);color:var(--accent);font-size:8px;line-height:1;cursor:pointer;padding:0}
+.cxp-sb button:hover{background:var(--accent-soft)}
+.cxp-out{text-align:center;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,var(--accent-soft),#fff 80%)!important;border-color:var(--accent-line)!important}
+.cxp-out .k{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+.cxp-big{font-family:var(--mono);font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.cxp-big small{font-size:18px;color:var(--muted);margin-right:4px}
+.cxp-rst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.cxp-rst div{background:#fff;border:1px solid var(--line-soft);border-radius:8px;padding:8px}
+.cxp-rst span{display:block;font-size:11.5px;color:var(--faint)}.cxp-rst strong{font-family:var(--mono);font-size:14.5px}
+.cxp-cmp table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+.cxp-cmp caption{caption-side:top;text-align:center;font-size:12.5px;color:var(--muted);padding:2px 0 8px}
+.cxp-cmp th{font-family:var(--mono);font-size:11.5px;color:var(--faint);font-weight:700;padding:7px 8px;border-bottom:1px solid var(--line)}
+.cxp-cmp td{padding:6px 8px;border-bottom:1px solid var(--line-soft);text-align:center}
+.cxp-cmp td:not(:first-child){font-family:var(--mono)}
+.cxp-cmp tr.act td{color:var(--accent);font-weight:700;background:var(--accent-soft)}
+@media (max-width:860px){.cxp-stg,.cxp-perm,.cxp-info,.cxp-cg{grid-template-columns:1fr}.cxp-stg ul{grid-template-columns:1fr}.cxp-stg li{border-left:0;border-top:1px dashed var(--line);padding:6px 10px}.cxp-stg li:first-child{border-top:0}.cxp-lvs{flex-direction:column}.cxp-ar{transform:rotate(90deg);text-align:center}.cxp-fg{grid-template-columns:1fr 1fr}.cxp-rst{grid-template-columns:1fr}}
+</style>
+
+  <section class="cx-block cxp" id="cxPrivacy">
+    <div class="eb">PRIVACY · DATA PROTECTION</div>
+    <h2>隱私說明｜企業資料先脫敏、再加密、可稽核</h2>
+    <div class="sub">資料從送出、傳輸到存放，每一段都有對應的保護與管控。</div>
+    <div class="cxp-stages">
+      <div class="cxp-stg s1"><div class="cxp-pill"><strong>送出前</strong><small>先過濾、先脫敏</small></div><ul><li><b>自動脫敏</b><span>電話、Email、身分證、卡號換成佔位符，AI 回覆後再還原；卡號、連線字串、API Key 直接攔截</span></li><li><b>片段擷取</b><span>只送過濾後的提問片段，原始文件不整份外送</span></li><li><b>OCR 不落地</b><span>圖片即時辨識，不存雲端磁碟，辨識完即釋放</span></li></ul></div>
+      <div class="cxp-stg s2"><div class="cxp-pill"><strong>傳輸中</strong><small>加密、不留存</small></div><ul><li><b>TLS 加密</b><span>與雲端模型之間的傳輸全程走加密通道</span></li><li><b>封閉式 API</b><span>只進企業專屬雲端執行個體，不與公網或第三方共享</span></li><li><b>不保存、不訓練</b><span>模型不留推論資料、不拿來訓練；與 Azure／GCP 簽企業級隱私協議</span></li></ul></div>
+      <div class="cxp-stg s3"><div class="cxp-pill"><strong>存放與管控</strong><small>可控、可稽核</small></div><ul><li><b>資料存在專屬 Server</b><span>知識庫、文件切片、對話紀錄存在客戶專屬的 Agent Space Server</span></li><li><b>分層權限</b><span>登入、角色、資料逐層授權，租戶之間互相隔離</span></li><li><b>完整稽核</b><span>記錄誰、何時、做了什麼、結果；管理者查看對話也會留紀錄</span></li></ul></div>
+    </div>
+    <div class="cxp-perm">
+      <div class="card"><h3>權限關卡 · 沒有鼎新 ERP（預設）</h3><div class="cxp-lvs"><div class="cxp-lv"><b>1</b><strong>IAM 登入</strong><span>鼎新雲帳號登入</span></div><span class="cxp-ar" aria-hidden="true">→</span><div class="cxp-lv"><b>2</b><strong>角色授權</strong><span>依角色開放功能</span></div><span class="cxp-ar" aria-hidden="true">→</span><div class="cxp-lv"><b>3</b><strong>租戶隔離</strong><span>各公司資料分開</span></div></div></div>
+      <div class="card"><h3>權限關卡 · 有鼎新 ERP<span class="cxp-tag">多一關</span></h3><div class="cxp-lvs"><div class="cxp-lv"><b>1</b><strong>IAM 登入</strong><span>鼎新雲帳號登入</span></div><span class="cxp-ar" aria-hidden="true">→</span><div class="cxp-lv"><b>2</b><strong>角色授權</strong><span>依角色開放功能</span></div><span class="cxp-ar" aria-hidden="true">→</span><div class="cxp-lv hl"><b>3</b><strong>ERP 資料授權</strong><span>歸戶綁定 ERP 帳號，只看得到自己 ERP 權限內的資料</span></div><span class="cxp-ar" aria-hidden="true">→</span><div class="cxp-lv"><b>4</b><strong>租戶隔離</strong><span>各公司資料分開</span></div></div></div>
+    </div>
+    <p class="cxp-mgr"><b>管理者可設定</b>脫敏模式（強制／託管／選擇）· 自訂敏感詞字典（最多 5,000 筆，加密存放）· 稽核日誌 L0–L3 四級風險 · 員工登入告知與同意紀錄</p>
+  </section>
+
+  <section class="cx-block cxp" id="cxPoints">
+    <div class="eb">AI POINTS · ESTIMATOR</div>
+    <h2>AI 點數與試算｜1 點 = NT$2，用多少算多少</h2>
+    <div class="sub">先了解怎麼計點，再依團隊規模與使用頻率試算每月費用。</div>
+    <div class="cxp-info">
+      <div class="card"><h3>怎麼計點</h3><p class="cxp-fx">（輸入 Token × 單價）＋（輸出 Token × 單價）＋其他功能費用 → 換算成點數</p><p class="cxp-sm">不同模型統一用點數計價；小問答花得少，自動化流程花得多</p></div>
+      <div class="card"><h3>點數方案</h3><ul class="cxp-pk"><li><b>內含</b><span>Agent Space 主約</span><strong>2 萬點</strong></li><li><b>輕量包</b><span>1 萬點 · NT$2／點</span><strong>20,000</strong></li><li><b>中量包</b><span>5 萬點 · NT$1.9／點</span><strong>95,000</strong></li><li><b>重量包</b><span>10 萬點 · NT$1.8／點</span><strong>180,000</strong></li></ul></div>
+      <div class="card"><h3>管理者怎麼控管</h3><ul class="cxp-ctl"><li>控制台看總點數與使用明細</li><li>可限制每位用戶日／月用量</li><li>排程巡檢也會耗點，高頻排程有警示</li></ul></div>
+    </div>
+    <div class="cxp-cg">
+      <div class="card">
+        <p class="cxp-fix">固定：每點 <b>NT$2</b> · 每月 <b>30 天</b></p>
+        <div class="cxp-presets" id="cxpPresets">
+          <button type="button" class="cxp-chip" data-people="3" data-freq="3">小型團隊</button>
+          <button type="button" class="cxp-chip" data-people="20" data-freq="5">中型團隊</button>
+          <button type="button" class="cxp-chip" data-people="50" data-freq="10">大型團隊</button>
+          <button type="button" class="cxp-chip" data-people="1" data-freq="3">個人一般</button>
+          <button type="button" class="cxp-chip" data-people="1" data-freq="10">個人重度</button>
+        </div>
+        <div class="cxp-fd"><label for="cxpScenario">使用情境</label>
+          <select id="cxpScenario">
+            <option value="1.9">簡單問答查詢（最高 1.9 點）</option>
+            <option value="2.7">單據生成（最高 2.7 點）</option>
+            <option value="2.5">MAIL 處理（最高 2.5 點）</option>
+            <option value="3.3">監控與變更（最高 3.3 點）</option>
+          </select></div>
+        <div class="cxp-fg">
+          <div class="cxp-fd"><label for="cxpPts">每次點數</label><input type="text" id="cxpPts" value="1.9" readonly tabindex="-1" aria-readonly="true"></div>
+          <div class="cxp-fd"><label for="cxpPeople">人數</label><span class="cxp-spin"><input type="number" id="cxpPeople" value="3" min="1" step="1" inputmode="numeric"><span class="cxp-sb"><button type="button" data-for="cxpPeople" data-d="1" aria-label="人數加 1">▲</button><button type="button" data-for="cxpPeople" data-d="-1" aria-label="人數減 1">▼</button></span></span></div>
+          <div class="cxp-fd"><label for="cxpFreq">每人每日次數</label><span class="cxp-spin"><input type="number" id="cxpFreq" value="3" min="0" step="1" inputmode="numeric"><span class="cxp-sb"><button type="button" data-for="cxpFreq" data-d="1" aria-label="每人每日次數加 1">▲</button><button type="button" data-for="cxpFreq" data-d="-1" aria-label="每人每日次數減 1">▼</button></span></span></div>
+        </div>
+      </div>
+      <div class="card cxp-out" aria-live="polite">
+        <div class="k">每月總費用</div>
+        <div class="cxp-big"><small>NT$</small><span id="cxpMonth">0</span></div>
+        <div class="cxp-rst">
+          <div><span>每人每月</span><strong>NT$<b id="cxpPerson">0</b></strong></div>
+          <div><span>每年總費用</span><strong>NT$<b id="cxpYear">0</b></strong></div>
+          <div><span>每月總點數</span><strong><b id="cxpTotPts">0</b> 點</strong></div>
+        </div>
+        <p class="cxp-sm">公式：每次點數 × 每日次數 × 人數 × 30 天 × NT$2</p>
+      </div>
+    </div>
+    <div class="card cxp-cmp">
+      <table><caption id="cxpCap"></caption>
+        <thead><tr><th>使用情境</th><th>每次點數</th><th>每月費用</th><th>每人每月</th></tr></thead>
+        <tbody id="cxpBody"></tbody></table>
+    </div>
+    <p class="cxp-mgr">各情境以最高點數試算，實際依內容會略低。</p>
+  </section>
+  <script id="cxp-js">
+  (function(){
+    var $=function(id){return document.getElementById(id)};
+    var sc=$('cxpScenario'),pts=$('cxpPts'),people=$('cxpPeople'),freq=$('cxpFreq');
+    if(!sc)return;
+    var PRICE=2,DAYS=30,S=[['簡單問答查詢',1.9],['單據生成',2.7],['MAIL 處理',2.5],['監控與變更',3.3]];
+    var nf=function(n){return Math.round(n).toLocaleString('en-US')};
+    var num=function(el,min){min=min||0;var v=parseFloat(el.value);return isNaN(v)?min:Math.max(min,v)};
+    var month=function(p){return p*num(freq)*num(people,1)*DAYS*PRICE};
+    function calc(){
+      var p=num(pts),m=month(p),n=num(people,1);
+      $('cxpMonth').textContent=nf(m);$('cxpPerson').textContent=nf(m/n);$('cxpYear').textContent=nf(m*12);
+      $('cxpTotPts').textContent=nf(p*num(freq)*n*DAYS);
+      $('cxpBody').innerHTML=S.map(function(s){return '<tr class="'+(Math.abs(s[1]-p)<1e-3?'act':'')+'"><td>'+s[0]+'</td><td>'+s[1]+'</td><td>NT$'+nf(month(s[1]))+'</td><td>NT$'+nf(month(s[1])/n)+'</td></tr>'}).join('');
+      $('cxpCap').textContent=n+' 人 · 每人每日 '+num(freq)+' 次 · 每月 '+DAYS+' 天，各情境每月費用比較';
+    }
+    sc.addEventListener('change',function(){pts.value=sc.value;calc()});
+    [people,freq].forEach(function(el){el.addEventListener('input',calc)});
+    document.querySelectorAll('#cxpPresets .cxp-chip').forEach(function(b){b.addEventListener('click',function(){
+      people.value=b.dataset.people;freq.value=b.dataset.freq;
+      document.querySelectorAll('#cxpPresets .cxp-chip').forEach(function(x){x.classList.toggle('on',x===b)});calc()})});
+    document.querySelectorAll('#cxPoints .cxp-sb button').forEach(function(b){b.addEventListener('click',function(){
+      var el=$(b.dataset.for),min=+el.min||0;el.value=Math.max(min,(parseFloat(el.value)||0)+(+b.dataset.d));
+      el.dispatchEvent(new Event('input',{bubbles:true}))})});
+    calc();
+  })();
+  </script>
+
   <section class="cx-block cx-contact">
     <div class="ic">🤝</div>
     <div>
