@@ -1485,7 +1485,7 @@ d.addEventListener('close',function(){if(d.open)return;v.pause();v.removeAttribu
     sec:{
       title:'資安治理專家', desc:'內建資安工程師、法規遵循工程師',
       skills:[], intro:'', prompts:['你可以做什麼','你不能做什麼'],
-      eng:{"sec": {"n": "資安工程師", "tools": [["端點防護 MDR", "查事件、斷網、掃描、復網"], ["SIEM 入侵偵測", "告警收集、分級、通報"]], "can": ["彙整告警、去重並分 P1／P2／P3", "整理攻擊路徑與影響範圍", "嚴重事件通報、開立處理單", "授權後自動斷網、掃描，安全後復網"], "cant": ["沒有客戶授權就斷網", "掃描仍有異常就復網", "沒有證據就推論攻擊鏈"], "note": "<br><b>鼎新 MDR 服務：</b>已購買的客戶，上班時間提供 5×8 問題諮詢與一鍵還原協助，其他範圍依合約為準。", "ps": ["查近一週 EDR 事件", "昨天有沒有需要通報", "幫我看攻擊路徑", "模擬高風險端點隔離", "建立 P1 即時告警"]}, "gov": {"n": "法規遵循工程師", "tools": [["弱點掃描", "掃描進度、弱掃報告"], ["修補工具", "修補與改善追蹤"], ["曝險評級", "對外曝險評級報告"], ["ESXi 備份", "快照建立與紀錄"]], "can": ["查掃描點數與進度", "整理弱掃報告與修補建議", "對照 ISO 27001 控制項", "每期比對合規缺口、追蹤改善"], "cant": ["直接修補主機弱點", "宣告通過 ISO 27001 認證", "用超過一個月的舊資料出報告", "代替主管做風險決策"], "note": "", "ps": ["當期合規缺口/監控", "查點數與掃描進度", "分析專案 1021829477765696", "ISO 27001 合規缺口", "模擬整點巡檢"]}},
+      eng:{"sec": {"n": "資安工程師", "tools": [["端點防護 MDR", "查事件、斷網、掃描、復網"], ["SIEM 入侵偵測", "告警收集、分級、通報"]], "can": ["每小時巡檢端點事件", "彙整告警、去重並分 P1／P2／P3", "整理攻擊路徑與影響範圍", "嚴重事件通報、開立處理單", "授權後自動斷網、掃描，安全後復網"], "cant": ["沒有客戶授權就斷網", "掃描仍有異常就復網", "沒有證據就推論攻擊鏈"], "note": "<br><b>鼎新 MDR 服務：</b>已購買的客戶，上班時間提供 5×8 問題諮詢與一鍵還原協助，其他範圍依合約為準。", "ps": ["建立每小時端點巡檢", "查近一週 EDR 事件", "昨天有沒有需要通報", "幫我看攻擊路徑", "模擬高風險端點隔離", "建立 P1 即時告警"]}, "gov": {"n": "法規遵循工程師", "tools": [["弱點掃描", "掃描進度、弱掃報告"], ["修補工具", "修補與改善追蹤"], ["曝險評級", "對外曝險評級報告"], ["ESXi 備份", "快照建立與紀錄"]], "can": ["查掃描點數與進度", "整理弱掃報告與修補建議", "對照 ISO 27001 控制項", "每期比對合規缺口、追蹤改善"], "cant": ["直接修補主機弱點", "宣告通過 ISO 27001 認證", "用超過一個月的舊資料出報告", "代替主管做風險決策"], "note": "", "ps": ["當期合規缺口/監控", "查點數與掃描進度", "分析專案 1021829477765696", "ISO 27001 合規缺口", "模擬整點巡檢"]}},
       answers:{
         '模擬高風險端點隔離':`🚨 <b>CRITICAL 9.0</b>｜FIN-WKS-0173 偵測到 mimikatz 憑證竊取行為。<br><br>要自動處置，需要客戶先授權 Agent Space。授權後我會：<br>1. 斷開這台電腦的網路，避免擴散<br>2. 執行全機掃描<br>3. 確認安全後恢復連線<br><br>掃描還有異常就保持斷網，交由資安人員處理。<div class="acts"><button type="button" data-next="授權 Agent Space 處置">授權 Agent Space 處置</button></div><span class="mini">DEMO · 不會真的隔離任何設備</span>`,
         '授權 Agent Space 處置':`已取得授權，自動處置完成：<table><tr><th>步驟</th><th>結果</th></tr><tr><td>檢查授權範圍</td><td>通過，只影響 1 台</td></tr><tr><td>斷網隔離</td><td>成功</td></tr><tr><td>全機掃描</td><td>完成，無殘留異常</td></tr><tr><td>恢復連線</td><td>確認安全，已復網</td></tr><tr><td>留下紀錄</td><td>時間、授權人與結果都已留存，可作為稽核證據</td></tr></table><b>後續建議：</b>更換受影響帳號的密碼，並檢查同網段有沒有異常登入。<span class="mini">DEMO · 模擬結果</span>`,
@@ -1542,7 +1542,7 @@ d.addEventListener('close',function(){if(d.open)return;v.pause();v.removeAttribu
   function drawPrompts(){
     const d=DATA[current],btn=p=>'<button type="button" data-q="'+esc(p)+'">'+esc(p)+'</button>';
     if(d.no){suggest.innerHTML='<div class="sg"><em>能問</em>'+d.prompts.map(btn).join('')+'</div><div class="sg no"><em>不能問</em>'+d.no.map(btn).join('')+'</div>';return;}
-    suggest.innerHTML='<div class="sg">'+(d.eng?E().ps:[]).concat(d.prompts).map(btn).join('')+'</div>';
+    suggest.innerHTML='<div class="sg">'+d.prompts.concat(d.eng?E().ps:[]).map(btn).join('')+'</div>';
   }
   function pickEng(k){if(busy||!DATA.sec.eng[k])return;eng=k;render('sec');}
   document.querySelector('.agent-sim').addEventListener('click',e=>{const b=e.target.closest('[data-eng]');if(b){const m=b.closest('.eng-m')?'.eng-m':'.eng';pickEng(b.dataset.eng);const n=document.querySelector(m+' [data-eng="'+eng+'"]');if(n)n.focus();}});
