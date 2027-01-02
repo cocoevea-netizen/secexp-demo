@@ -1089,6 +1089,13 @@ header.top{background:rgba(247,250,254,.97)}.top-in{max-width:1200px}#agentDemoI
 
 #cxExpertFlow .xf-tag{color:#1d4ed8;background:#eef4ff;border-color:#c9d8f0}
 
+.am-key::after,.xflow .xf-hd::after{display:none;flex:0 0 100%;box-sizing:border-box;margin-top:6px;padding:7px 12px;border-radius:10px;background:#e0eaff;color:#1d4ed8;font-size:13px;font-weight:700;text-align:center}
+.am-key::after{content:"← 左右滑動看完整架構圖 →"}.xflow .xf-hd::after{content:"← 左右滑動看流程 →"}
+@media(max-width:990px){.am-key::after{display:block}}
+@media(max-width:760px){.xflow .xf-hd{flex-wrap:wrap}.xflow .xf-hd::after{display:block}
+#agentDemoInput,#cxpPts,#cxpPeople,#cxpFreq{font-size:16px!important}}
+@media print{.am-key::after,.xflow .xf-hd::after{display:none}}
+
 /* 影片分頁 */
 .xt{display:flex;gap:4px;width:max-content;margin:16px 18px 0;padding:4px;border-radius:999px;background:var(--surface-2)}
 .xt input{position:absolute;opacity:0;pointer-events:none}
